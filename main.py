@@ -241,7 +241,7 @@ class Plant(pygame.sprite.Sprite):
             self.target = []
         if num == 0:
             self.ultimo_sol = pygame.time.get_ticks()
-            self.sun_time = randint(4000,20000)
+            self.sun_time = randint(10000,20000)
 
     def update(self):
         now = pygame.time.get_ticks() 
@@ -263,7 +263,7 @@ class Plant(pygame.sprite.Sprite):
                     all_sprites.add(sun,suncrown)
                     suns.add(sun) 
                     self.ultimo_sol = pygame.time.get_ticks()
-                    self.sun_time = randint(4000,20000)
+                    self.sun_time = randint(10000,20000)
             if self.num == 1 or self.num == 2:
                 self.target = [z for z in self.target if z.hp > 0]
                 for zombie in zombies:
@@ -478,7 +478,7 @@ all_sprites.add(palanca)
 img_tragamonedas = []
 
 zombie_count = 0
-sun_spawn_time = randint(3000,9000)
+sun_spawn_time = randint(10000,20000)
 money = 0
 
 carga1 = False
@@ -596,7 +596,7 @@ while running:
         suncrown = SunCrown(sun)
         all_sprites.add(sun,suncrown)
         suns.add(sun)
-        sun_spawn_time = now + randint(8000,11000)
+        sun_spawn_time = now + randint(10000,20000)
 
     if len(zombies) < max_zombies_en_pantalla:
         if now > zombie_spawn_time:
@@ -605,13 +605,13 @@ while running:
             if elapsed < 60000:
                 current_interval = randint(9000,11000)
                 tipo = 0
-            elif elapsed < 95000:
+            elif elapsed < 89000:
                 current_interval = randint(6000,8000)
                 tipo = 0
             elif elapsed < 180000:
                 current_interval = randint(3500,5000)
                 tipo = random.choice([0,0,0,0,1])
-            elif elapsed < 360000:
+            elif elapsed < 270000:
                 current_interval = randint(3000,4000)
                 tipo = random.choice([0,0,0,0,1])
             else:
