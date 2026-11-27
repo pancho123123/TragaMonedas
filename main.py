@@ -354,6 +354,32 @@ class Guisante(pygame.sprite.Sprite):
         if self.rect.x > 1000:
             self.kill()
 
+class GrassCutter(pygame.sprite.Sprite):
+     def __init__(self, y):
+        super().__init__()
+        self.image = pygame.image.load("img/grass_cutter.png")
+        self.image.set_colorkey(WHITE)
+        self.rect = self.image.get_rect()
+        self.rect.x = - 30
+        self.rect.y = y
+        self.target = []
+        self.mode = False
+
+     def update(self):
+         for zombie in zombies:
+             if abs(zombie.rect.bottom - self.rect.bottom) < 40:
+                 if zombie not in self.target:
+                     self.target.append(zombie)
+         self.target = [z for z in self.target if z.hp >0]
+         for z in self.target:
+             if z.rect.x < 5:
+                 if self.mode == False:
+                     self.mode = True  
+         if self.mode:
+             self.rect.x += 6 
+             if self.rect.left > WIDTH:
+                 self.kill()
+
 class Palanca(pygame.sprite.Sprite):
     def __init__(self,pos=0):
         super().__init__()
@@ -472,9 +498,14 @@ suns = pygame.sprite.Group()
 diams = pygame.sprite.Group()
 zombies = pygame.sprite.Group()
 plants = pygame.sprite.Group()
+grass_cutters = pygame.sprite.Group()
 
 palanca = Palanca()
 all_sprites.add(palanca)
+for i in range(5):
+    grass_cutter = GrassCutter(120 + i*100)
+    all_sprites.add(grass_cutter)
+    grass_cutters.add(grass_cutter)
 img_tragamonedas = []
 
 zombie_count = 0
@@ -590,7 +621,13 @@ while running:
                         zombie.state = 1
                         zombie.cooldown_ataque = 1000
                         zombie.last_hit = pygame.time.get_ticks()
-              
+    
+    for zombie in zombies:
+        for grcut in grass_cutters:
+            if abs(zombie.rect.bottom - grcut.rect.bottom) < 40:
+                if grcut.mode:
+                    if grcut.rect.colliderect(zombie.rect):
+                        zombie.kill()          
     if now > sun_spawn_time:
         sun = Sun(randint(50,600),0,1)
         suncrown = SunCrown(sun)
