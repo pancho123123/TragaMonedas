@@ -327,7 +327,7 @@ class SunCrown(pygame.sprite.Sprite):
 class Diam(pygame.sprite.Sprite):
     def __init__(self,x,y):
         super().__init__()
-        self.image = pygame.image.load("img/diam1.png")
+        self.image = pygame.image.load("img/diam1.png").convert()
         self.image.set_colorkey(WHITE)
         self.rect = self.image.get_rect()
         self.rect.x = x
@@ -339,9 +339,9 @@ class Guisante(pygame.sprite.Sprite):
         super().__init__()
         self.num = num
         if num == 0:
-            self.image = pygame.image.load("img/guis.png")
+            self.image = pygame.image.load("img/guis.png").convert_alpha()
         else :
-            self.image = pygame.image.load("img/guis_hielo3.png")
+            self.image = pygame.image.load("img/guis_hielo3.png").convert_alpha()
         self.image.set_colorkey(WHITE)
         self.rect = self.image.get_rect()
         self.rect.x = x
@@ -357,7 +357,7 @@ class Guisante(pygame.sprite.Sprite):
 class GrassCutter(pygame.sprite.Sprite):
      def __init__(self, y):
         super().__init__()
-        self.image = pygame.image.load("img/grass_cutter.png")
+        self.image = pygame.image.load("img/grass_cutter.png").convert_alpha()
         self.image.set_colorkey(WHITE)
         self.rect = self.image.get_rect()
         self.rect.x = - 30
@@ -465,14 +465,14 @@ for img in zombie_list:
 plant_img = []
 plant_list = ["img/girasol2.png", "img/lanzaguisante2.png","img/hielo2.png","img/nuez4.png","img/sol2.png","img/diam1.png"]
 for img in plant_list:
-    plant_img.append(pygame.image.load(img))
+    plant_img.append(pygame.image.load(img).convert())
 stick_img = []
 stick_list = ["img/stick1.png","img/stick2.png"]
 for img in stick_list:
-    stick_img.append(pygame.image.load(img))
-diam_img = pygame.image.load("img/diam1.png")
+    stick_img.append(pygame.image.load(img).convert_alpha())
+diam_img = pygame.image.load("img/diam1.png").convert()
 
-fond_img = pygame.image.load("img/fond.png")
+fond_img = pygame.image.load("img/fond.png").convert()
 
 zombie_hp = [200,370,1100]
 plant_hp = [100,100,100,4000]
