@@ -140,7 +140,7 @@ class Zombie(pygame.sprite.Sprite):
             self.hp_para_perder_armadura = 200
         self.tiene_armadura = self.tipo != 0
         self.hp = zombie_hp[tipo]
-        self.speed = 0.1
+        self.speed = 0.2
         self.pos_x = float(self.rect.x)
         self.pos_y = float(self.rect.y)
         self.state = 0
