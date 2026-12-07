@@ -166,12 +166,7 @@ class Zombie(pygame.sprite.Sprite):
             self.rect.y += 20
             self.frames = ZOMBIE_ASSETS[0]
             self.frame_index = 0
-        if self.tipo == 2:        
-            if self.hp <= 370:        
-                self.image = zombie_img[1]
-        if self.tipo == 1:
-            if self.hp <= 200:
-                self.image = zombie_img[0]       
+    
         if self.hp <= 0:
             self.kill()
         for p in plants:
