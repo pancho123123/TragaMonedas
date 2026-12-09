@@ -452,6 +452,29 @@ def giro_palanca():
                 diam = Diam(WIDTH//2-randint(50,100),100)
                 all_sprites.add(diam)
                 diams.add(diam)
+
+class SunManager:
+    def __init__(self):
+        self.soles_creados = 0
+        self.tiempos_fijos = [10,15,20,25,30,35,40,45,50,55]
+        self.tiempo_para_siguiente = self.tiempos_fijos[0]
+        self.tiempo_acumulado = 0
+        self.soles = []
+
+    def update(self, dt):
+        self.tiempo_acumulado += dt
+
+        if self.tiempo_acumulado >= self.tiempo_para_siguiente:
+            self.tiempo_acumulado = 0
+            sun = Sun(randint(50,600),0,1)
+            suncrown = SunCrown(sun)
+            all_sprites.add(sun,suncrown)
+            suns.add(sun)
+            self.soles_creados += 1
+            if self.soles_creados < 10:
+                self.tiempo_para_siguiente = self.tiempos_fijos[self.soles_creados] - self.tiempos_fijos[self.soles_creados - 1]
+            else:
+                self.tiempo_para_siguiente = random.uniform(10,20)
     
 zombie_img = []
 zombie_list = ["img/zombie1.png", "img/cono1.png", "img/cubeta1.png"]
@@ -502,9 +525,8 @@ for i in range(5):
     all_sprites.add(grass_cutter)
     grass_cutters.add(grass_cutter)
 img_tragamonedas = []
-
+manager_soles = SunManager()
 zombie_count = 0
-sun_spawn_time = randint(10000,20000)
 money = 0
 
 carga1 = False
@@ -513,7 +535,7 @@ zombie_spawn_time = game_start_time + 25000
 max_zombies_en_pantalla = 8
 running = True
 while running:
-    clock.tick(60)
+    dt = clock.tick(60)/1000
     now = pygame.time.get_ticks()
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -623,12 +645,12 @@ while running:
                 if grcut.mode:
                     if grcut.rect.colliderect(zombie.rect):
                         zombie.kill()          
-    if now > sun_spawn_time:
-        sun = Sun(randint(50,600),0,1)
-        suncrown = SunCrown(sun)
-        all_sprites.add(sun,suncrown)
-        suns.add(sun)
-        sun_spawn_time = now + randint(10000,20000)
+#    if now > sun_spawn_time:
+#        sun = Sun(randint(50,600),0,1)
+#        suncrown = SunCrown(sun)
+#        all_sprites.add(sun,suncrown)
+#        suns.add(sun)
+#        sun_spawn_time = now + randint(10000,20000)
 
     if len(zombies) < max_zombies_en_pantalla:
         if now > zombie_spawn_time:
@@ -691,7 +713,7 @@ while running:
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_RETURN:
                     waiting = False
                     carga1 = True
-
+    manager_soles.update(dt)
     screen.fill(BLACK)
     screen.blit(fond_img,(0,0))
     draw_text(screen,f"{score}",20,50,63,BLACK)
