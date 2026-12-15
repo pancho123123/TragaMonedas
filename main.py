@@ -341,7 +341,7 @@ class Guisante(pygame.sprite.Sprite):
         self.rect = self.image.get_rect()
         self.rect.x = x
         self.rect.y = y        
-        self.speed = 4
+        self.speed = 6
 
     def update(self):
         self.rect.x += self.speed
@@ -614,19 +614,21 @@ while running:
                         imagen_fantasma = None
     if carga1:
         carga1 = False
-#        for p in all_sprites:
-#            if isinstance(palanca, Palanca):
-#                pass
-#            else:           
-#                p.kill()
         all_sprites.empty()
         zombies.empty()
         plants.empty()
+        grass_cutters.empty()
+        manager_soles = SunManager()
         palanca = Palanca()
         all_sprites.add(palanca)
+        for i in range(5):
+            grass_cutter = GrassCutter(120 + i*100)
+            all_sprites.add(grass_cutter)
+            grass_cutters.add(grass_cutter)
         score = 50
         plantas_ocupadas.clear()
         zombie_count = 0
+        game_start_time = pygame.time.get_ticks()
 
     for zombie in zombies:
         for guisante in guisantes:
